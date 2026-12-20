@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltmarsh Coffee</title>
+<meta name="claude:search" content="Website for Saltmarsh Coffee, a fictional neighbourhood cafe. Visitors switch between coffee, breakfast and lunch, and bakes menu tabs, read the story, and see live open-now status and weekly hours. Pale blue-grey page with a navy menu band and tide-line artwork.">
+<meta name="description" content="Saltmarsh Coffee. Small-batch coffee, toast and bakes, a short walk from the water.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: centred hero stack over tide-line waves, navy menu band with ruled list, left-aligned hours card. Light page only, by choice. */
+:root {
+  color-scheme: light;
+  --bg: #EAF0F3;
+  --surface: #FFFFFF;
+  --ink: #0F2A3D;
+  --muted: #475D6E;
+  --accent: #B83A1F;
+  --band: #0F2A3D;
+  --band-ink: #EAF0F3;
+  --band-muted: #B9C8D3;
+  --line: #C5D3DC;
+  --display: "Syne", "Trebuchet MS", "Segoe UI", sans-serif;
+  --body: "Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.band a:focus-visible, .band button:focus-visible { outline-color: #FFFFFF; }
+.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<style>
+header { border-bottom: 1px solid var(--line); }
+.nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 8px; padding-bottom: 8px; }
+.logo { font-family: var(--display); font-weight: 800; font-size: 1.35rem; text-decoration: none; letter-spacing: -0.01em; min-height: 44px; display: inline-flex; align-items: center; }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.nav li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500; }
+.nav li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+</style>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Saltmarsh Coffee</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#story">Our story</a></li>
+        <li><a href="#visit">Hours and location</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero { padding: 56px 0 0; text-align: center; }
+.hero .wrap { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.badge { display: inline-flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; font-weight: 600; font-size: 0.95rem; }
+.dot { width: 11px; height: 11px; border-radius: 50%; background: var(--muted); flex: none; }
+.dot.open { background: #1C7A4A; animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(28,122,74,.45); } 50% { box-shadow: 0 0 0 7px rgba(28,122,74,0); } }
+.hero h1 { font-size: clamp(2.4rem, 8vw, 5rem); font-weight: 800; letter-spacing: -0.025em; max-width: 14ch; }
+.hero p.lead { max-width: 52ch; color: var(--muted); font-size: 1.125rem; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border-radius: 4px; font-weight: 600; text-decoration: none; border: 2px solid var(--accent); }
+.btn.primary { background: var(--accent); color: #FFFFFF; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn:hover { transform: translateY(-2px); }
+.btn { transition: transform .15s ease; }
+.tide { display: block; width: 100%; height: auto; margin-top: 28px; }
+</style>
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="badge" role="status"><span class="dot" id="dot" aria-hidden="true"></span><span id="status">Checking hours</span></div>
+    <h1 id="hero-title">Coffee cut with sea air.</h1>
+    <p class="lead">Small-batch espresso, thick toast and bakes from the oven at seven, a short walk from the water. Come in damp, leave warm.</p>
+    <div class="btns">
+      <a class="btn primary" href="#menu">See the menu</a>
+      <a class="btn ghost" href="#visit">Find us</a>
+    </div>
+  </div>
+  <svg class="tide" viewBox="0 0 1200 190" preserveAspectRatio="none" role="img" aria-label="Decorative tide lines" focusable="false">
+    <g fill="none" stroke-linecap="round">
+      <path d="M0 40 C150 10 300 70 450 40 S750 10 900 40 S1100 70 1200 40" stroke="#0F2A3D" stroke-width="2" opacity=".18"/>
+      <path d="M0 70 C150 40 300 100 450 70 S750 40 900 70 S1100 100 1200 70" stroke="#0F2A3D" stroke-width="2" opacity=".3"/>
+      <path d="M0 100 C150 70 300 130 450 100 S750 70 900 100 S1100 130 1200 100" stroke="#0F2A3D" stroke-width="2" opacity=".5"/>
+      <path d="M0 130 C150 100 300 160 450 130 S750 100 900 130 S1100 160 1200 130" stroke="#B83A1F" stroke-width="3"/>
+    </g>
+    <rect x="0" y="150" width="1200" height="40" fill="#0F2A3D"/>
+  </svg>
+</section>
+
+<style>
+.band { background: var(--band); color: var(--band-ink); padding: 40px 0 72px; }
+.band h2 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; }
+.band .note { color: var(--band-muted); margin-top: 10px; max-width: 60ch; }
+.tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 20px; }
+.tab { font: inherit; font-weight: 600; min-height: 44px; padding: 0 20px; border-radius: 4px; cursor: pointer; background: transparent; color: var(--band-ink); border: 2px solid var(--band-muted); }
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.tab:hover { border-color: #FFFFFF; }
+.items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+.item { padding: 18px 0; border-top: 1px solid rgba(185,200,211,.45); min-width: 0; }
+.item .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.item h3 { font-size: 1.2rem; font-weight: 700; }
+.item .price { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.item p { color: var(--band-muted); margin-top: 4px; }
+@media (max-width: 700px) { .items { grid-template-columns: 1fr; } }
+</style>
+<section class="band" id="menu" aria-labelledby="menu-title">
+  <div class="wrap">
+    <h2 id="menu-title">The menu</h2>
+    <p class="note">Sample menu with made-up items and prices. Replace them with the real list.</p>
+    <div class="tabs" role="tablist" aria-label="Menu categories" id="tabs"></div>
+    <ul class="items" role="tabpanel" id="panel" tabindex="0"></ul>
+  </div>
+</section>
+
+<style>
+.story { padding: 72px 0; }
+.story .cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
+.story h2 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; margin-bottom: 20px; }
+.story p + p { margin-top: 14px; }
+.story .text { max-width: 60ch; }
+.facts { display: grid; gap: 12px; }
+.fact { background: var(--surface); border-left: 6px solid var(--accent); padding: 16px 20px; }
+.fact b { display: block; font-family: var(--display); font-size: 1.6rem; line-height: 1.1; }
+.fact span { color: var(--muted); }
+@media (max-width: 800px) { .story .cols { grid-template-columns: 1fr; } }
+</style>
+<section class="story" id="story" aria-labelledby="story-title">
+  <div class="wrap cols">
+    <div class="text">
+      <h2 id="story-title">Our story</h2>
+      <p>Saltmarsh began as a coffee cart on the old ferry pier, serving fishermen and early walkers from a single two-group machine. The cart got a roof, then a door, and in 2019 it moved into the former chandlery on Tern Row.</p>
+      <p>We roast in small lots, bake before sunrise and keep the menu short enough that everything on it is good. Dogs, prams and wet coats are all welcome.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>2019</b><span>Opened on Tern Row</span></div>
+      <div class="fact"><b>12 kg</b><span>Roasted each Tuesday</span></div>
+      <div class="fact"><b>38 seats</b><span>Plus a bench by the door</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.visit { padding: 0 0 80px; }
+.visit h2 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; margin-bottom: 24px; }
+.visit .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.card { background: var(--surface); border: 1px solid var(--line); padding: 24px; min-width: 0; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); font-weight: 400; }
+td:last-child { text-align: right; }
+tr.today th, tr.today td { background: var(--ink); color: #FFFFFF; font-weight: 600; }
+.contact { display: grid; gap: 14px; align-content: start; }
+.contact dt { font-weight: 600; color: var(--muted); font-size: .95rem; }
+.contact dd { margin: 0; }
+.contact dl { margin: 0; display: grid; gap: 14px; }
+.contact a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 800px) { .visit .cols { grid-template-columns: 1fr; } }
+</style>
+<section class="visit" id="visit" aria-labelledby="visit-title">
+  <div class="wrap">
+    <h2 id="visit-title">Hours and location</h2>
+    <div class="cols">
+      <div class="card"><table aria-label="Opening hours"><tbody id="hours"></tbody></table></div>
+      <div class="card contact">
+        <dl>
+          <div><dt>Address</dt><dd>14 Tern Row, Saltmarsh Quay, Singapore 000000 (fictional address)</dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:hello@saltmarsh.example">hello@saltmarsh.example</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+6555500142">+65 5550 0142</a></dd></div>
+        </dl>
+        <p>Walk-ins always welcome. For groups of eight or more, send us an email the day before.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: .95rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+</style>
+<footer>
+  <div class="wrap"><span>&copy; 2026 Saltmarsh Coffee</span><span>Saltmarsh Coffee, 14 Tern Row</span></div>
+</footer>
+
+<script>
+// ---- Edit here: menu and hours ----
+const LABELS = { coffee: "Coffee", lunch: "Breakfast and lunch", bakes: "Bakes" };
+const MENU = {
+  coffee: [
+    ["Espresso", "$3.50", "Double shot of the house blend, dark chocolate and orange peel."],
+    ["Flat white", "$5.00", "Two shots under silky milk, served in a 6oz cup."],
+    ["Long black", "$4.50", "Double espresso over hot water, no crema lost."],
+    ["Pier latte", "$5.50", "Milk, espresso and a pinch of sea salt caramel."],
+    ["Batch brew", "$4.00", "Single-origin filter, changes weekly."],
+    ["Iced tonic espresso", "$6.00", "Espresso over tonic and ice with a lemon twist."]
+  ],
+  lunch: [
+    ["Harbour toast", "$9.50", "Sourdough, whipped ricotta, tomatoes, basil oil."],
+    ["Smoked mackerel roll", "$12.00", "Pickled cucumber, dill crème fraîche, soft bun."],
+    ["Soft egg and greens", "$11.00", "Poached egg, wilted spinach, chilli butter, toast."],
+    ["Miso mushroom melt", "$12.50", "Three cheeses, roasted mushrooms, rye."],
+    ["Granola bowl", "$8.50", "Oat granola, yoghurt, seasonal fruit, honey."],
+    ["Soup of the day", "$8.00", "Ask at the counter. Comes with bread."]
+  ],
+  bakes: [
+    ["Butter croissant", "$4.50", "Laminated over two days, baked at 6am."],
+    ["Cardamom bun", "$4.80", "Twisted, sugar-crusted, still warm by eight."],
+    ["Brown butter financier", "$3.80", "Almond, crisp edges, soft middle."],
+    ["Sea salt cookie", "$3.50", "Dark chocolate, big flakes, chewy."],
+    ["Lemon polenta slice", "$4.50", "Gluten free, with a sharp glaze."],
+    ["Banana loaf", "$4.20", "Toasted and buttered on request."]
+  ]
+};
+// H is indexed by getDay(): 0 = Sunday. Values are [openMinutes, closeMinutes] from midnight.
+const H = [
+  [8 * 60, 15 * 60],   // Sun
+  [7 * 60, 17 * 60],   // Mon
+  [7 * 60, 17 * 60],   // Tue
+  [7 * 60, 17 * 60],   // Wed
+  [7 * 60, 17 * 60],   // Thu
+  [7 * 60, 18 * 60],   // Fri
+  [8 * 60, 18 * 60]    // Sat
+];
+const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+// ---- End of edit area ----
+
+function fmt(m) {
+  const h = Math.floor(m / 60), mm = m % 60;
+  return ((h % 12) || 12) + ":" + String(mm).padStart(2, "0") + (h < 12 ? "am" : "pm");
+}
+
+const tabsEl = document.getElementById("tabs");
+const panelEl = document.getElementById("panel");
+const keys = Object.keys(MENU);
+
+keys.forEach(function (k) {
+  const b = document.createElement("button");
+  b.className = "tab";
+  b.type = "button";
+  b.id = "tab-" + k;
+  b.setAttribute("role", "tab");
+  b.setAttribute("aria-controls", "panel");
+  b.textContent = LABELS[k];
+  b.addEventListener("click", function () { show(k); });
+  b.addEventListener("keydown", function (e) {
+    const i = keys.indexOf(k);
+    let n = -1;
+    if (e.key === "ArrowRight") n = (i + 1) % keys.length;
+    if (e.key === "ArrowLeft") n = (i - 1 + keys.length) % keys.length;
+    if (n > -1) { e.preventDefault(); show(keys[n]); document.getElementById("tab-" + keys[n]).focus(); }
+  });
+  tabsEl.appendChild(b);
+});
+
+function show(key) {
+  keys.forEach(function (k) {
+    const t = document.getElementById("tab-" + k);
+    t.setAttribute("aria-selected", String(k === key));
+    t.tabIndex = k === key ? 0 : -1;
+  });
+  panelEl.setAttribute("aria-labelledby", "tab-" + key);
+  panelEl.innerHTML = "";
+  MENU[key].forEach(function (it) {
+    const li = document.createElement("li");
+    li.className = "item";
+    const row = document.createElement("div");
+    row.className = "row";
+    const h = document.createElement("h3");
+    h.textContent = it[0];
+    const p = document.createElement("span");
+    p.className = "price";
+    p.textContent = it[1];
+    row.appendChild(h);
+    row.appendChild(p);
+    const d = document.createElement("p");
+    d.textContent = it[2];
+    li.appendChild(row);
+    li.appendChild(d);
+    panelEl.appendChild(li);
+  });
+}
+show(keys[0]);
+
+const now = new Date();
+const today = now.getDay();
+const hoursEl = document.getElementById("hours");
+[1, 2, 3, 4, 5, 6, 0].forEach(function (d) {
+  const tr = document.createElement("tr");
+  if (d === today) tr.className = "today";
+  const th = document.createElement("th");
+  th.scope = "row";
+  th.textContent = DAYS[d];
+  const td = document.createElement("td");
+  td.textContent = fmt(H[d][0]) + " to " + fmt(H[d][1]);
+  tr.appendChild(th);
+  tr.appendChild(td);
+  hoursEl.appendChild(tr);
+});
+
+(function () {
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const o = H[today][0], c = H[today][1];
+  const dot = document.getElementById("dot");
+  const st = document.getElementById("status");
+  if (mins >= o && mins < c) {
+    dot.className = "dot open";
+    st.textContent = "Open now, until " + fmt(c);
+  } else if (mins < o) {
+    dot.className = "dot";
+    st.textContent = "Closed now, opens " + fmt(o) + " today";
+  } else {
+    dot.className = "dot";
+    st.textContent = "Closed now, opens " + fmt(H[(today + 1) % 7][0]) + " tomorrow";
+  }
+})();
+</script>
+</body>
+</html>

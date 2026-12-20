@@ -1,0 +1,10 @@
+{
+  "name": "saltmarsh-coffee-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Saltmarsh Coffee, a static one-page cafe site",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo \"Nothing to build: static site\""
+  }
+}
